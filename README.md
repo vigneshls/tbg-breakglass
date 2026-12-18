@@ -31,7 +31,13 @@ New timings will vary. See REPRODUCE.md for the original study dependencies.
 
 Reference implementation, benchmark harness, raw measurements and ProVerif model for the manuscript
 "Post-Quantum Threshold Cryptography for Auditable Emergency Access to Electronic Medical Records"
-(L. S. Vignesh and M. S. Thanabal, author review).
+by L. S. Vignesh¹* and Karthick.R².
+
+¹ Department of Computer Science and Engineering, Nadar Saraswathi College of Engineering and Technology, Theni, Tamil Nadu, India
+
+² Professor, Department of Computer Science and Engineering, K.L.N. College of Engineering, Sivagangai, Tamil Nadu, India
+
+\* Corresponding author
 
 TBG splits each record key among n trustee agents (any t can restore it). An agent releases its
 share only after verifying that the emergency request is included in an RFC 9162 Merkle log,
