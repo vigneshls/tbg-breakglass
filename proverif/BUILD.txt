@@ -1,0 +1,7 @@
+ProVerif 2.05 / 18 December 2026 / Linux x86_64
+Official source https://bblanche.gitlabpages.inria.fr/proverif/proverif2.05.tar.gz
+SHA256 4871f53c32ab4a04669a060c4886ba5d9080496963fb980a9a62d2c429ceabc4
+Matched https://opam.ocaml.org/packages/proverif/proverif.2.05/
+OCaml 4.13.1. In the extracted source directory run ./build -nointeract byte and put that directory on PATH.
+From this archive root run python check_models.py. Run directories contain complete stdout/stderr for all four input files. Two separate invocations produced the same verdicts. All exit codes were zero. Q3 tests a negation, so false means reachable. The original proverif_results_v2.05.txt contains headers only and was retained unchanged. The .pv inputs are byte-identical to those in the original author package.
+Run python math_checks.py with cryptography 50.0.0 for the independent algebra and comparator checks. Fresh randomized shares do not affect the expected counts.

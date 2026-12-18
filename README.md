@@ -1,13 +1,41 @@
+# TBG v1.1.0 | Signed emergency access
+
+The v1.0.0 symbolic models cover the original study only.
+The remaining historical README below describes that original workflow.
+
+The signed workflow in enhanced/scheme.py has a different API. See compare.Lab for
+Policy setup, pinned keys, TrusteeAgent construction and break_glass. The fixture
+holds all signing keys locally. It simulates approval and cannot establish human
+consent. Missing consistency evidence between different sizes yields an
+inconclusive comparison. The original tbg directory remains unchanged for comparison.
+
+In a disposable copy with Python 3.12.16 on Linux, run
+
+    python -m pip install -r requirements-extension.txt
+    python test_revision.py
+    python summarize_extension.py
+
+The summary command regenerates extension/paired_summary.csv using archived runs.
+To collect new timings in that copy, use Bash
+
+    mv extension archived
+    mkdir extension
+    for i in {1..10}; do python compare.py "$i" || exit 1; done
+    python summarize_extension.py
+
+New timings will vary. See REPRODUCE.md for the original study dependencies.
+
+---
+
 # TBG: Post-Quantum Transparent Break-Glass for Electronic Medical Records
 
 Reference implementation, benchmark harness, raw measurements and ProVerif model for the manuscript
-"Post-Quantum Transparent Break-Glass: Threshold, Log-Gated Emergency Access to Electronic Medical Records"
-(L. S. Vignesh et al., submitted).
+"Post-Quantum Threshold Cryptography for Auditable Emergency Access to Electronic Medical Records"
+(L. S. Vignesh and M. S. Thanabal, author review).
 
 TBG splits each record key among n trustee agents (any t can restore it). An agent releases its
 share only after verifying that the emergency request is included in an RFC 9162 Merkle log,
-that the log is consistent with its last view, that the request is fresh, and that its officer
-approved. Primitives: ML-KEM-768, ML-DSA-65 (NIST FIPS 203/204), AES-256-GCM, HKDF-SHA-256,
+that the log is consistent with its last view, that the request is fresh, and that the approval callback returns true. The default callback accepts automatically. Primitives: ML-KEM-768, ML-DSA-65 (NIST FIPS 203/204), AES-256-GCM, HKDF-SHA-256,
 SHA-256, Shamir sharing over GF(2^8).
 
 This is research code for measurement and verification. It is not a production system and has
@@ -19,9 +47,9 @@ tbg/          scheme.py (Protect, BreakGlass, audit, rotation), merkle.py, shami
               backend.py (liboqs / pure-Python / classical), baselines.py (single escrow)
 tests/        11 functional and negative tests
 bench/        run_all.py (experiments E1-E8), summarize.py (statistics, bootstrap CIs)
-proverif/     symbolic model (2,3) + three mutants; proverif_results_v2.05.txt = output used in the paper
+proverif/     symbolic model (2,3) + three mutants; proverif_results_v2.05.txt is the incomplete original capture. See reported_results_ESM2.txt for transcribed verdicts.
 results/
-  paper_liboqs_2026-10-26/          runs reported in the paper (Tables I-VIII)
+  paper_liboqs_2026-10-26/          runs reported in the paper (article tables and ESM 3)
   supplementary_purepython_2026-10-24/  pure-Python backend runs (supplementary only)
 ```
 Each run folder holds env.json (machine, OS, library versions, arguments), timings.csv and
@@ -74,7 +102,7 @@ Python-wrapper overhead. Network delay and human approval time are not measured.
 baseline is a software emulation, not an HSM.
 
 ## Citation
-See CITATION.cff. The archived release DOI will be added after the first Zenodo release.
+Original release DOI https://doi.org/10.5281/zenodo.23683032
 
 ## Licence
 MIT (see LICENSE). Third-party libraries keep their own licences.

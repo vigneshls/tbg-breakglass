@@ -1,0 +1,340 @@
+Process 0 (that is, the initial process):
+{1}new skM: sskey;
+{2}out(c, skM);
+{3}out(c, spk(skM));
+{4}new dk1: skey;
+{5}new dk2: skey;
+{6}new dk3: skey;
+{7}new ss1: sskey;
+{8}new ss2: sskey;
+{9}new ss3: sskey;
+{10}out(c, (pk(dk1),pk(dk2),pk(dk3),spk(ss1),spk(ss2),spk(ss3)));
+{11}out(c, (dk3,ss3));
+{12}new r: bitstring;
+{13}new data: bitstring;
+{14}let ct: bitstring = senc(data,kRecord) in
+{15}out(c, ct);
+{16}out(c, (aenc(shpay(ridX,sh(kRecord,r,i1)),pk(dk1)),aenc(shpay(ridX,sh(kRecord,r,i2)),pk(dk2)),aenc(shpay(ridX,sh(kRecord,r,i3)),pk(dk3))));
+(
+    {17}!
+    {18}let i: idx = i1 in
+    {19}let dk: skey = dk1 in
+    {20}let ssk: sskey = ss1 in
+    {21}let spkM: spkey = spk(skM) in
+    {22}in(c, (env: bitstring,rq: bitstring,p: bitstring,sth: bitstring));
+    {23}let mkreq(rid: bitstring,ekd: pkey,nn: bitstring) = rq in
+    {24}let h: bitstring = hchain(p,rq) in
+    {25}if (checksign(sth,spkM) = h) then
+    {26}let shpay(rid2: bitstring,s: bitstring) = adec(env,dk) in
+    {27}if (rid2 = rid) then
+    {28}event Released(i,rq,h);
+    {29}out(c, (aenc(s,ekd),sign(appr(rq,h),ssk)))
+) | (
+    {30}!
+    {31}let i_1: idx = i2 in
+    {32}let dk_1: skey = dk2 in
+    {33}let ssk_1: sskey = ss2 in
+    {34}let spkM_1: spkey = spk(skM) in
+    {35}in(c, (env_1: bitstring,rq_1: bitstring,p_1: bitstring,sth_1: bitstring));
+    {36}let mkreq(rid_1: bitstring,ekd_1: pkey,nn_1: bitstring) = rq_1 in
+    {37}let h_1: bitstring = hchain(p_1,rq_1) in
+    {38}if (checksign(sth_1,spkM_1) = h_1) then
+    {39}let shpay(rid2_1: bitstring,s_1: bitstring) = adec(env_1,dk_1) in
+    {40}if (rid2_1 = rid_1) then
+    {41}event Released(i_1,rq_1,h_1);
+    {42}out(c, (aenc(s_1,ekd_1),sign(appr(rq_1,h_1),ssk_1)))
+) | (
+    {43}!
+    {44}let rid_2: bitstring = ridX in
+    {45}new dkd: skey;
+    {46}new nn_2: bitstring;
+    {47}let rq_2: bitstring = mkreq(rid_2,pk(dkd),nn_2) in
+    {48}out(c, rq_2);
+    {49}in(c, (f1: bitstring,f2: bitstring));
+    {50}let s1: bitstring = adec(f1,dkd) in
+    {51}let s2: bitstring = adec(f2,dkd) in
+    {52}let k: key = rec(s1,s2) in
+    {53}let m: bitstring = sdec(ct,k) in
+    {54}event Recovered(rid_2)
+) | (
+    {55}!
+    {56}let i_2: idx = i1 in
+    {57}let vk: spkey = spk(ss1) in
+    {58}in(c, (rq_3: bitstring,h_2: bitstring,sg: bitstring));
+    {59}if (checksign(sg,vk) = appr(rq_3,h_2)) then
+    {60}event ApprovalVerified(i_2,rq_3,h_2)
+) | (
+    {61}!
+    {62}let i_3: idx = i2 in
+    {63}let vk_1: spkey = spk(ss2) in
+    {64}in(c, (rq_4: bitstring,h_3: bitstring,sg_1: bitstring));
+    {65}if (checksign(sg_1,vk_1) = appr(rq_4,h_3)) then
+    {66}event ApprovalVerified(i_3,rq_4,h_3)
+)
+
+--  Process 1 (that is, process 0, with let moved downwards):
+{1}new skM: sskey;
+{2}out(c, skM);
+{3}out(c, spk(skM));
+{4}new dk1: skey;
+{5}new dk2: skey;
+{6}new dk3: skey;
+{7}new ss1: sskey;
+{8}new ss2: sskey;
+{9}new ss3: sskey;
+{10}out(c, (pk(dk1),pk(dk2),pk(dk3),spk(ss1),spk(ss2),spk(ss3)));
+{11}out(c, (dk3,ss3));
+{12}new r: bitstring;
+{13}new data: bitstring;
+{14}let ct: bitstring = senc(data,kRecord) in
+{15}out(c, ct);
+{16}out(c, (aenc(shpay(ridX,sh(kRecord,r,i1)),pk(dk1)),aenc(shpay(ridX,sh(kRecord,r,i2)),pk(dk2)),aenc(shpay(ridX,sh(kRecord,r,i3)),pk(dk3))));
+(
+    {17}!
+    {22}in(c, (env: bitstring,rq: bitstring,p: bitstring,sth: bitstring));
+    {23}let mkreq(rid: bitstring,ekd: pkey,nn: bitstring) = rq in
+    {24}let h: bitstring = hchain(p,rq) in
+    {21}let spkM: spkey = spk(skM) in
+    {25}if (checksign(sth,spkM) = h) then
+    {19}let dk: skey = dk1 in
+    {26}let shpay(rid2: bitstring,s: bitstring) = adec(env,dk) in
+    {27}if (rid2 = rid) then
+    {18}let i: idx = i1 in
+    {28}event Released(i,rq,h);
+    {20}let ssk: sskey = ss1 in
+    {29}out(c, (aenc(s,ekd),sign(appr(rq,h),ssk)))
+) | (
+    {30}!
+    {35}in(c, (env_1: bitstring,rq_1: bitstring,p_1: bitstring,sth_1: bitstring));
+    {36}let mkreq(rid_1: bitstring,ekd_1: pkey,nn_1: bitstring) = rq_1 in
+    {37}let h_1: bitstring = hchain(p_1,rq_1) in
+    {34}let spkM_1: spkey = spk(skM) in
+    {38}if (checksign(sth_1,spkM_1) = h_1) then
+    {32}let dk_1: skey = dk2 in
+    {39}let shpay(rid2_1: bitstring,s_1: bitstring) = adec(env_1,dk_1) in
+    {40}if (rid2_1 = rid_1) then
+    {31}let i_1: idx = i2 in
+    {41}event Released(i_1,rq_1,h_1);
+    {33}let ssk_1: sskey = ss2 in
+    {42}out(c, (aenc(s_1,ekd_1),sign(appr(rq_1,h_1),ssk_1)))
+) | (
+    {43}!
+    {45}new dkd: skey;
+    {46}new nn_2: bitstring;
+    {44}let rid_2: bitstring = ridX in
+    {47}let rq_2: bitstring = mkreq(rid_2,pk(dkd),nn_2) in
+    {48}out(c, rq_2);
+    {49}in(c, (f1: bitstring,f2: bitstring));
+    {50}let s1: bitstring = adec(f1,dkd) in
+    {51}let s2: bitstring = adec(f2,dkd) in
+    {52}let k: key = rec(s1,s2) in
+    {53}let m: bitstring = sdec(ct,k) in
+    {54}event Recovered(rid_2)
+) | (
+    {55}!
+    {58}in(c, (rq_3: bitstring,h_2: bitstring,sg: bitstring));
+    {57}let vk: spkey = spk(ss1) in
+    {59}if (checksign(sg,vk) = appr(rq_3,h_2)) then
+    {56}let i_2: idx = i1 in
+    {60}event ApprovalVerified(i_2,rq_3,h_2)
+) | (
+    {61}!
+    {64}in(c, (rq_4: bitstring,h_3: bitstring,sg_1: bitstring));
+    {63}let vk_1: spkey = spk(ss2) in
+    {65}if (checksign(sg_1,vk_1) = appr(rq_4,h_3)) then
+    {62}let i_3: idx = i2 in
+    {66}event ApprovalVerified(i_3,rq_4,h_3)
+)
+
+-- Query attacker(kRecord[]) ==> event(Released(i1,mkreq(ridX[],ekd_2,nn_3),hchain(p_2,mkreq(ridX[],ekd_2,nn_3)))) || event(Released(i2,mkreq(ridX[],ekd_2,nn_3),hchain(p_2,mkreq(ridX[],ekd_2,nn_3)))) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query attacker(kRecord[]) ==> event(Released(i1,mkreq(ridX[],ekd_2,nn_3),hchain(p_2,mkreq(ridX[],ekd_2,nn_3)))) || event(Released(i2,mkreq(ridX[],ekd_2,nn_3),hchain(p_2,mkreq(ridX[],ekd_2,nn_3))))
+goal reachable: b-event(Released(i1,mkreq(ridX[],pk(k_1),nn_3),hchain(p_2,mkreq(ridX[],pk(k_1),nn_3)))) && attacker(p_2) && attacker(nn_3) && attacker(k_1) -> attacker(kRecord[])
+goal reachable: b-event(Released(i2,mkreq(ridX[],pk(k_1),nn_3),hchain(p_2,mkreq(ridX[],pk(k_1),nn_3)))) && attacker(p_2) && attacker(nn_3) && attacker(k_1) -> attacker(kRecord[])
+RESULT attacker(kRecord[]) ==> event(Released(i1,mkreq(ridX[],ekd_2,nn_3),hchain(p_2,mkreq(ridX[],ekd_2,nn_3)))) || event(Released(i2,mkreq(ridX[],ekd_2,nn_3),hchain(p_2,mkreq(ridX[],ekd_2,nn_3)))) is true.
+-- Query event(ApprovalVerified(i1,rq_5,h_4)) ==> event(Released(i1,rq_5,h_4)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query event(ApprovalVerified(i1,rq_5,h_4)) ==> event(Released(i1,rq_5,h_4))
+goal reachable: b-event(Released(i1,mkreq(rid2_2,ekd_2,nn_3),hchain(p_2,mkreq(rid2_2,ekd_2,nn_3)))) && attacker(p_2) && attacker(rid2_2) && attacker(ekd_2) && attacker(nn_3) -> event(ApprovalVerified(i1,mkreq(rid2_2,ekd_2,nn_3),hchain(p_2,mkreq(rid2_2,ekd_2,nn_3))))
+RESULT event(ApprovalVerified(i1,rq_5,h_4)) ==> event(Released(i1,rq_5,h_4)) is true.
+-- Query event(ApprovalVerified(i2,rq_5,h_4)) ==> event(Released(i2,rq_5,h_4)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query event(ApprovalVerified(i2,rq_5,h_4)) ==> event(Released(i2,rq_5,h_4))
+goal reachable: b-event(Released(i2,mkreq(rid2_2,ekd_2,nn_3),hchain(p_2,mkreq(rid2_2,ekd_2,nn_3)))) && attacker(p_2) && attacker(rid2_2) && attacker(ekd_2) && attacker(nn_3) -> event(ApprovalVerified(i2,mkreq(rid2_2,ekd_2,nn_3),hchain(p_2,mkreq(rid2_2,ekd_2,nn_3))))
+RESULT event(ApprovalVerified(i2,rq_5,h_4)) ==> event(Released(i2,rq_5,h_4)) is true.
+-- Query not event(Recovered(rid_3)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query not event(Recovered(rid_3))
+goal reachable: event(Recovered(ridX[]))
+
+Derivation:
+Abbreviations:
+dkd_1 = dkd[!1 = @sid]
+nn_3 = nn_2[!1 = @sid]
+
+1. The message skM[] may be sent to the attacker at output {2}.
+attacker(skM[]).
+
+2. The attacker has some term nn_4.
+attacker(nn_4).
+
+3. The message mkreq(ridX[],pk(dkd_1),nn_3) may be sent to the attacker at output {48}.
+attacker(mkreq(ridX[],pk(dkd_1),nn_3)).
+
+4. By 3, the attacker may know mkreq(ridX[],pk(dkd_1),nn_3).
+Using the function 2-proj-mkreq the attacker may obtain pk(dkd_1).
+attacker(pk(dkd_1)).
+
+5. The attacker initially knows ridX[].
+attacker(ridX[]).
+
+6. By 5, the attacker may know ridX[].
+By 4, the attacker may know pk(dkd_1).
+By 2, the attacker may know nn_4.
+Using the function mkreq the attacker may obtain mkreq(ridX[],pk(dkd_1),nn_4).
+attacker(mkreq(ridX[],pk(dkd_1),nn_4)).
+
+7. The attacker has some term p_2.
+attacker(p_2).
+
+8. By 7, the attacker may know p_2.
+By 6, the attacker may know mkreq(ridX[],pk(dkd_1),nn_4).
+Using the function hchain the attacker may obtain hchain(p_2,mkreq(ridX[],pk(dkd_1),nn_4)).
+attacker(hchain(p_2,mkreq(ridX[],pk(dkd_1),nn_4))).
+
+9. By 8, the attacker may know hchain(p_2,mkreq(ridX[],pk(dkd_1),nn_4)).
+By 1, the attacker may know skM[].
+Using the function sign the attacker may obtain sign(hchain(p_2,mkreq(ridX[],pk(dkd_1),nn_4)),skM[]).
+attacker(sign(hchain(p_2,mkreq(ridX[],pk(dkd_1),nn_4)),skM[])).
+
+10. The message (aenc(shpay(ridX[],sh(kRecord[],r[],i1)),pk(dk1[])),aenc(shpay(ridX[],sh(kRecord[],r[],i2)),pk(dk2[])),aenc(shpay(ridX[],sh(kRecord[],r[],i3)),pk(dk3[]))) may be sent to the attacker at output {16}.
+attacker((aenc(shpay(ridX[],sh(kRecord[],r[],i1)),pk(dk1[])),aenc(shpay(ridX[],sh(kRecord[],r[],i2)),pk(dk2[])),aenc(shpay(ridX[],sh(kRecord[],r[],i3)),pk(dk3[])))).
+
+11. By 10, the attacker may know (aenc(shpay(ridX[],sh(kRecord[],r[],i1)),pk(dk1[])),aenc(shpay(ridX[],sh(kRecord[],r[],i2)),pk(dk2[])),aenc(shpay(ridX[],sh(kRecord[],r[],i3)),pk(dk3[]))).
+Using the function 1-proj-3-tuple the attacker may obtain aenc(shpay(ridX[],sh(kRecord[],r[],i1)),pk(dk1[])).
+attacker(aenc(shpay(ridX[],sh(kRecord[],r[],i1)),pk(dk1[]))).
+
+12. By 11, the attacker may know aenc(shpay(ridX[],sh(kRecord[],r[],i1)),pk(dk1[])).
+By 6, the attacker may know mkreq(ridX[],pk(dkd_1),nn_4).
+By 7, the attacker may know p_2.
+By 9, the attacker may know sign(hchain(p_2,mkreq(ridX[],pk(dkd_1),nn_4)),skM[]).
+Using the function 4-tuple the attacker may obtain (aenc(shpay(ridX[],sh(kRecord[],r[],i1)),pk(dk1[])),mkreq(ridX[],pk(dkd_1),nn_4),p_2,sign(hchain(p_2,mkreq(ridX[],pk(dkd_1),nn_4)),skM[])).
+attacker((aenc(shpay(ridX[],sh(kRecord[],r[],i1)),pk(dk1[])),mkreq(ridX[],pk(dkd_1),nn_4),p_2,sign(hchain(p_2,mkreq(ridX[],pk(dkd_1),nn_4)),skM[]))).
+
+13. The message (aenc(shpay(ridX[],sh(kRecord[],r[],i1)),pk(dk1[])),mkreq(ridX[],pk(dkd_1),nn_4),p_2,sign(hchain(p_2,mkreq(ridX[],pk(dkd_1),nn_4)),skM[])) that the attacker may have by 12 may be received at input {22}.
+So the message (aenc(sh(kRecord[],r[],i1),pk(dkd_1)),sign(appr(mkreq(ridX[],pk(dkd_1),nn_4),hchain(p_2,mkreq(ridX[],pk(dkd_1),nn_4))),ss1[])) may be sent to the attacker at output {29}.
+attacker((aenc(sh(kRecord[],r[],i1),pk(dkd_1)),sign(appr(mkreq(ridX[],pk(dkd_1),nn_4),hchain(p_2,mkreq(ridX[],pk(dkd_1),nn_4))),ss1[]))).
+
+14. By 13, the attacker may know (aenc(sh(kRecord[],r[],i1),pk(dkd_1)),sign(appr(mkreq(ridX[],pk(dkd_1),nn_4),hchain(p_2,mkreq(ridX[],pk(dkd_1),nn_4))),ss1[])).
+Using the function 1-proj-2-tuple the attacker may obtain aenc(sh(kRecord[],r[],i1),pk(dkd_1)).
+attacker(aenc(sh(kRecord[],r[],i1),pk(dkd_1))).
+
+15. The message (dk3[],ss3[]) may be sent to the attacker at output {11}.
+attacker((dk3[],ss3[])).
+
+16. By 15, the attacker may know (dk3[],ss3[]).
+Using the function 1-proj-2-tuple the attacker may obtain dk3[].
+attacker(dk3[]).
+
+17. By 10, the attacker may know (aenc(shpay(ridX[],sh(kRecord[],r[],i1)),pk(dk1[])),aenc(shpay(ridX[],sh(kRecord[],r[],i2)),pk(dk2[])),aenc(shpay(ridX[],sh(kRecord[],r[],i3)),pk(dk3[]))).
+Using the function 3-proj-3-tuple the attacker may obtain aenc(shpay(ridX[],sh(kRecord[],r[],i3)),pk(dk3[])).
+attacker(aenc(shpay(ridX[],sh(kRecord[],r[],i3)),pk(dk3[]))).
+
+18. By 17, the attacker may know aenc(shpay(ridX[],sh(kRecord[],r[],i3)),pk(dk3[])).
+By 16, the attacker may know dk3[].
+Using the function adec the attacker may obtain shpay(ridX[],sh(kRecord[],r[],i3)).
+attacker(shpay(ridX[],sh(kRecord[],r[],i3))).
+
+19. By 18, the attacker may know shpay(ridX[],sh(kRecord[],r[],i3)).
+Using the function 2-proj-shpay the attacker may obtain sh(kRecord[],r[],i3).
+attacker(sh(kRecord[],r[],i3)).
+
+20. By 19, the attacker may know sh(kRecord[],r[],i3).
+By 4, the attacker may know pk(dkd_1).
+Using the function aenc the attacker may obtain aenc(sh(kRecord[],r[],i3),pk(dkd_1)).
+attacker(aenc(sh(kRecord[],r[],i3),pk(dkd_1))).
+
+21. By 20, the attacker may know aenc(sh(kRecord[],r[],i3),pk(dkd_1)).
+By 14, the attacker may know aenc(sh(kRecord[],r[],i1),pk(dkd_1)).
+Using the function 2-tuple the attacker may obtain (aenc(sh(kRecord[],r[],i3),pk(dkd_1)),aenc(sh(kRecord[],r[],i1),pk(dkd_1))).
+attacker((aenc(sh(kRecord[],r[],i3),pk(dkd_1)),aenc(sh(kRecord[],r[],i1),pk(dkd_1)))).
+
+22. The message (aenc(sh(kRecord[],r[],i3),pk(dkd_1)),aenc(sh(kRecord[],r[],i1),pk(dkd_1))) that the attacker may have by 21 may be received at input {49}.
+So event Recovered(ridX[]) may be executed at {54}.
+event(Recovered(ridX[])).
+
+23. By 22, event(Recovered(ridX[])).
+The goal is reached, represented in the following fact:
+event(Recovered(ridX[])).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new skM: sskey creating skM_1 at {1}
+
+out(c, ~M) with ~M = skM_1 at {2}
+
+out(c, ~M_1) with ~M_1 = spk(skM_1) at {3}
+
+new dk1: skey creating dk1_1 at {4}
+
+new dk2: skey creating dk2_1 at {5}
+
+new dk3: skey creating dk3_1 at {6}
+
+new ss1: sskey creating ss1_1 at {7}
+
+new ss2: sskey creating ss2_1 at {8}
+
+new ss3: sskey creating ss3_1 at {9}
+
+out(c, (~M_2,~M_3,~M_4,~M_5,~M_6,~M_7)) with ~M_2 = pk(dk1_1), ~M_3 = pk(dk2_1), ~M_4 = pk(dk3_1), ~M_5 = spk(ss1_1), ~M_6 = spk(ss2_1), ~M_7 = spk(ss3_1) at {10}
+
+out(c, (~M_8,~M_9)) with ~M_8 = dk3_1, ~M_9 = ss3_1 at {11}
+
+new r: bitstring creating r_1 at {12}
+
+new data: bitstring creating data_1 at {13}
+
+out(c, ~M_10) with ~M_10 = senc(data_1,kRecord) at {15}
+
+out(c, (~M_11,~M_12,~M_13)) with ~M_11 = aenc(shpay(ridX,sh(kRecord,r_1,i1)),pk(dk1_1)), ~M_12 = aenc(shpay(ridX,sh(kRecord,r_1,i2)),pk(dk2_1)), ~M_13 = aenc(shpay(ridX,sh(kRecord,r_1,i3)),pk(dk3_1)) at {16}
+
+new dkd: skey creating dkd_2 at {45} in copy a
+
+new nn_2: bitstring creating nn_5 at {46} in copy a
+
+out(c, mkreq(~M_14,~M_15,~M_16)) with ~M_14 = ridX, ~M_15 = pk(dkd_2), ~M_16 = nn_5 at {48} in copy a
+
+in(c, (~M_11,mkreq(ridX,~M_15,a_1),a_2,sign(hchain(a_2,mkreq(ridX,~M_15,a_1)),~M))) with ~M_11 = aenc(shpay(ridX,sh(kRecord,r_1,i1)),pk(dk1_1)), ~M_15 = pk(dkd_2), sign(hchain(a_2,mkreq(ridX,~M_15,a_1)),~M) = sign(hchain(a_2,mkreq(ridX,pk(dkd_2),a_1)),skM_1) at {22} in copy a_3
+
+event Released(i1,mkreq(ridX,pk(dkd_2),a_1),hchain(a_2,mkreq(ridX,pk(dkd_2),a_1))) at {28} in copy a_3
+
+out(c, (~M_17,~M_18)) with ~M_17 = aenc(sh(kRecord,r_1,i1),pk(dkd_2)), ~M_18 = sign(appr(mkreq(ridX,pk(dkd_2),a_1),hchain(a_2,mkreq(ridX,pk(dkd_2),a_1))),ss1_1) at {29} in copy a_3
+
+in(c, (aenc(2-proj-shpay(adec(~M_13,~M_8)),~M_15),~M_17)) with aenc(2-proj-shpay(adec(~M_13,~M_8)),~M_15) = aenc(sh(kRecord,r_1,i3),pk(dkd_2)), ~M_17 = aenc(sh(kRecord,r_1,i1),pk(dkd_2)) at {49} in copy a
+
+event Recovered(ridX) at {54} in copy a (goal)
+
+The event Recovered(ridX) is executed at {54} in copy a.
+A trace has been found.
+RESULT not event(Recovered(rid_3)) is false.
+
+--------------------------------------------------------------
+Verification summary:
+
+Query attacker(kRecord[]) ==> event(Released(i1,mkreq(ridX[],ekd_2,nn_3),hchain(p_2,mkreq(ridX[],ekd_2,nn_3)))) || event(Released(i2,mkreq(ridX[],ekd_2,nn_3),hchain(p_2,mkreq(ridX[],ekd_2,nn_3)))) is true.
+
+Query event(ApprovalVerified(i1,rq_5,h_4)) ==> event(Released(i1,rq_5,h_4)) is true.
+
+Query event(ApprovalVerified(i2,rq_5,h_4)) ==> event(Released(i2,rq_5,h_4)) is true.
+
+Query not event(Recovered(rid_3)) is false.
+
+--------------------------------------------------------------
+

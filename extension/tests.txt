@@ -1,0 +1,43 @@
+test_changed_workstation_key (__main__.ClassicalChecks.test_changed_workstation_key) ... ok
+test_ciphertext (__main__.ClassicalChecks.test_ciphertext) ... ok
+test_duplicate (__main__.ClassicalChecks.test_duplicate) ... ok
+test_fork (__main__.ClassicalChecks.test_fork) ... ok
+test_invalid_head (__main__.ClassicalChecks.test_invalid_head) ... ok
+test_invalid_proof (__main__.ClassicalChecks.test_invalid_proof) ... ok
+test_missing_proof (__main__.ClassicalChecks.test_missing_proof) ... ok
+test_no_clinician_signature (__main__.ClassicalChecks.test_no_clinician_signature) ... ok
+test_no_officer_signature (__main__.ClassicalChecks.test_no_officer_signature) ... ok
+test_officer_decline (__main__.ClassicalChecks.test_officer_decline) ... ok
+test_replay (__main__.ClassicalChecks.test_replay) ... ok
+test_round_trip (__main__.ClassicalChecks.test_round_trip) ... ok
+test_signature (__main__.ClassicalChecks.test_signature) ... ok
+test_stale (__main__.ClassicalChecks.test_stale) ... ok
+test_unknown_clinician (__main__.ClassicalChecks.test_unknown_clinician) ... ok
+test_valid_proof (__main__.ClassicalChecks.test_valid_proof) ... ok
+test_wrong_head (__main__.ClassicalChecks.test_wrong_head) ... ok
+test_wrong_officer (__main__.ClassicalChecks.test_wrong_officer) ... ok
+test_wrong_threshold (__main__.ClassicalChecks.test_wrong_threshold) ... ok
+test_changed_workstation_key (__main__.NativeChecks.test_changed_workstation_key) ... ok
+test_ciphertext (__main__.NativeChecks.test_ciphertext) ... ok
+test_duplicate (__main__.NativeChecks.test_duplicate) ... ok
+test_fork (__main__.NativeChecks.test_fork) ... ok
+test_invalid_head (__main__.NativeChecks.test_invalid_head) ... ok
+test_invalid_proof (__main__.NativeChecks.test_invalid_proof) ... ok
+test_missing_proof (__main__.NativeChecks.test_missing_proof) ... ok
+test_no_clinician_signature (__main__.NativeChecks.test_no_clinician_signature) ... ok
+test_no_officer_signature (__main__.NativeChecks.test_no_officer_signature) ... ok
+test_officer_decline (__main__.NativeChecks.test_officer_decline) ... ok
+test_replay (__main__.NativeChecks.test_replay) ... ok
+test_round_trip (__main__.NativeChecks.test_round_trip) ... ok
+test_signature (__main__.NativeChecks.test_signature) ... ok
+test_stale (__main__.NativeChecks.test_stale) ... ok
+test_unknown_clinician (__main__.NativeChecks.test_unknown_clinician) ... ok
+test_valid_proof (__main__.NativeChecks.test_valid_proof) ... ok
+test_wrong_head (__main__.NativeChecks.test_wrong_head) ... ok
+test_wrong_officer (__main__.NativeChecks.test_wrong_officer) ... ok
+test_wrong_threshold (__main__.NativeChecks.test_wrong_threshold) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 0.158s
+
+OK

@@ -1,0 +1,6 @@
+Reference polynomial reduction: 65536 products and 255 inverses passed
+(2, 3) 3 nonempty subthreshold sets full rank; 3 threshold reconstructions passed
+(3, 5) 15 nonempty subthreshold sets full rank; 10 threshold reconstructions passed
+(4, 7) 63 nonempty subthreshold sets full rank; 35 threshold reconstructions passed
+(5, 10) 385 nonempty subthreshold sets full rank; 252 threshold reconstructions passed
+Two consistent signed heads, sizes 1 and 2: equivocation_evidence returns False with valid proof, True without proof. Missing evidence must be classified as inconclusive.

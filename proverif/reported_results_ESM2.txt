@@ -1,0 +1,29 @@
+Author-reported excerpts extracted from ESM_2.pdf, pages 2 and 3. Not a new execution log.
+=== tbg_threshold
+RESULT attacker(kRecord[]) ==>
+event(Released(i1,mkreq(ridX[],ekd_2,nn_3),hchain(p_2,mkreq(ridX[],ekd_2,nn_3)))) ||
+event(Released(i2,mkreq(ridX[],ekd_2,nn_3),hchain(p_2,mkreq(ridX[],ekd_2,nn_3)))) is true.
+RESULT event(ApprovalVerified(i1,rq_5,h_4)) ==> event(Released(i1,rq_5,h_4)) is true.
+RESULT event(ApprovalVerified(i2,rq_5,h_4)) ==> event(Released(i2,rq_5,h_4)) is true.
+RESULT not event(Recovered(rid_3)) is false.
+=== mutant_M1_two_corrupt
+RESULT attacker(kRecord[]) ==>
+event(Released(i1,mkreq(ridX[],ekd_2,nn_3),hchain(p_2,mkreq(ridX[],ekd_2,nn_3)))) ||
+event(Released(i2,mkreq(ridX[],ekd_2,nn_3),hchain(p_2,mkreq(ridX[],ekd_2,nn_3)))) is false.
+RESULT event(ApprovalVerified(i1,rq_5,h_4)) ==> event(Released(i1,rq_5,h_4)) is true.
+RESULT event(ApprovalVerified(i2,rq_5,h_4)) ==> event(Released(i2,rq_5,h_4)) is false.
+RESULT not event(Recovered(rid_3)) is false.
+=== mutant_M2_no_rid_check
+RESULT attacker(kRecord[]) ==>
+event(Released(i1,mkreq(ridX[],ekd_2,nn_3),hchain(p_2,mkreq(ridX[],ekd_2,nn_3)))) ||
+event(Released(i2,mkreq(ridX[],ekd_2,nn_3),hchain(p_2,mkreq(ridX[],ekd_2,nn_3)))) is false.
+RESULT event(ApprovalVerified(i1,rq_5,h_4)) ==> event(Released(i1,rq_5,h_4)) is true.
+RESULT event(ApprovalVerified(i2,rq_5,h_4)) ==> event(Released(i2,rq_5,h_4)) is true.
+RESULT not event(Recovered(rid_3)) is false.
+=== mutant_M3_signing_key_leak
+RESULT attacker(kRecord[]) ==>
+event(Released(i1,mkreq(ridX[],ekd_2,nn_3),hchain(p_2,mkreq(ridX[],ekd_2,nn_3)))) ||
+event(Released(i2,mkreq(ridX[],ekd_2,nn_3),hchain(p_2,mkreq(ridX[],ekd_2,nn_3)))) is true.
+RESULT event(ApprovalVerified(i1,rq_5,h_4)) ==> event(Released(i1,rq_5,h_4)) is false.
+RESULT event(ApprovalVerified(i2,rq_5,h_4)) ==> event(Released(i2,rq_5,h_4)) is false.
+RESULT not event(Recovered(rid_3)) is false.
